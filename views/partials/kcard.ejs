@@ -1,0 +1,5 @@
+<article class="card k">
+  <% if (k.photo) { %><img src="/uploads/<%= k.photo %>" alt="Work by <%= k.name %>" loading="lazy" width="320" height="200"><% } %>
+  <h3><%= k.name %></h3><p class="badge"><%= k.craft_type %></p>
+  <% if (k.description) { %><p><%= k.description %></p><% } %>
+</article>

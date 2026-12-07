@@ -1,0 +1,6 @@
+<article class="card">
+  <h3><a href="/events/<%= e.id %>"><%= e.name %></a></h3>
+  <p class="meta"><time datetime="<%= e.date %>"><%= new Date(e.date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) %></time> · <%= e.location %></p>
+  <% if (e.description) { %><p><%= e.description.length>120 ? e.description.slice(0,120)+'…' : e.description %></p><% } %>
+  <p class="meta"><%= e.kaarigars %> artisan<%= e.kaarigars==1?'':'s' %> confirmed</p>
+</article>

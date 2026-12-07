@@ -1,0 +1,10 @@
+<%- include('partials/head') %>
+<h1><%= typeof admin !== 'undefined' ? 'Admin login (event company)' : 'Log in' %></h1>
+<% if (typeof error !== 'undefined') { %><p class="flash error" role="alert"><%= error %></p><% } %>
+<form method="post" action="<%= typeof admin !== 'undefined' ? '/admin/login' : '/login' %>" class="form">
+  <label>Email <input type="email" name="email" required></label>
+  <label>Password <input type="password" name="password" required></label>
+  <button class="btn">Log in</button>
+  <% if (typeof admin === 'undefined') { %><p>New here? <a href="/register">Create an account</a></p><% } %>
+</form>
+<%- include('partials/foot') %>

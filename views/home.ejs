@@ -1,0 +1,15 @@
+<%- include('partials/head') %>
+<section class="hero">
+  <h1>Meet the hands behind the craft</h1>
+  <p>Kaarigar Expo connects artisans, melas (exhibitions) and visitors in one place.</p>
+  <p><a class="btn" href="/events">Browse exhibitions</a> <a class="btn ghost" href="/register">Join as kaarigar</a></p>
+</section>
+<h2>Upcoming melas (exhibitions)</h2>
+<% if (!events.length) { %><p>No upcoming melas yet. Check back soon.</p><% } %>
+<div class="grid"><% events.forEach(e => { %><%- include('partials/card', {e}) %><% }) %></div>
+<% if (featured.length) { %>
+<h2>Featured kaarigars</h2>
+<div class="grid"><% featured.forEach(k => { %><%- include('partials/kcard', {k}) %><% }) %></div>
+<p><a href="/kaarigars">See all artisans →</a></p>
+<% } %>
+<%- include('partials/foot') %>

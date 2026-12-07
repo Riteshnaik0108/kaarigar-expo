@@ -1,0 +1,26 @@
+<% const head = `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Event",name:ev.name,startDate:ev.date,location:{"@type":"Place",name:ev.location},description:ev.description||ev.name}).replace(/</g,'\\u003c')}</script>`; %>
+<%- include('partials/head', {head}) %>
+<h1><%= ev.name %></h1>
+<p class="meta"><time datetime="<%= ev.date %>"><%= new Date(ev.date+'T00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) %></time> · <%= ev.location %></p>
+<% if (ev.description) { %><p><%= ev.description %></p><% } %>
+<% if (!past) { %>
+  <% if (!user) { %><p><a class="btn" href="/login">Log in to RSVP</a></p>
+  <% } else if (user.role==='visitor') { %>
+    <% if (rsvped) { %><p class="flash ok">You are registered for this event.</p>
+      <form method="post" action="/events/<%= ev.id %>/cancel-rsvp"><button class="btn ghost">Cancel RSVP</button></form>
+    <% } else { %><form method="post" action="/events/<%= ev.id %>/rsvp"><button class="btn">RSVP as visitor</button></form><% } %>
+  <% } else if (user.role==='kaarigar') { %>
+    <% if (application) { %><p>Your application: <span class="badge s-<%= application.status %>"><%= application.status %></span></p>
+    <% } else { %><form method="post" action="/events/<%= ev.id %>/apply"><button class="btn">Apply to this mela</button></form><% } %>
+  <% } %>
+<% } else { %><p class="meta">This event has ended.</p><% } %>
+<h2>Kaarigars taking part (<%= total %>)</h2>
+<% if (crafts.length > 1) { %>
+<form method="get" class="filter"><label>Filter by craft
+  <select name="craft" onchange="this.form.submit()"><option value="">All crafts</option>
+  <% crafts.forEach(c => { %><option <%= c.toLowerCase()===craft.toLowerCase()?'selected':'' %>><%= c %></option><% }) %></select></label>
+  <noscript><button class="btn small">Apply</button></noscript></form>
+<% } %>
+<% if (!kaarigars.length) { %><p><%= total ? 'No artisans match this craft.' : 'No artisans confirmed yet.' %></p><% } %>
+<div class="grid"><% kaarigars.forEach(k => { %><%- include('partials/kcard', {k}) %><% }) %></div>
+<%- include('partials/foot') %>

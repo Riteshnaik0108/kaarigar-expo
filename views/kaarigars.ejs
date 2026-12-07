@@ -1,0 +1,12 @@
+<%- include('partials/head') %>
+<h1>Meet the Kaarigars</h1>
+<p>The artisans taking part in our exhibitions.</p>
+<% if (crafts.length > 1 || craft) { %>
+<form method="get" class="filter"><label>Filter by craft
+  <select name="craft" onchange="this.form.submit()"><option value="">All crafts</option>
+  <% crafts.forEach(c => { %><option <%= c.toLowerCase()===craft.toLowerCase()?'selected':'' %>><%= c %></option><% }) %></select></label>
+  <noscript><button class="btn small">Apply</button></noscript></form>
+<% } %>
+<% if (!kaarigars.length) { %><p>No artisans to show yet.</p><% } %>
+<div class="grid"><% kaarigars.forEach(k => { %><%- include('partials/kcard', {k}) %><% }) %></div>
+<%- include('partials/foot') %>

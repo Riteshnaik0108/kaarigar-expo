@@ -1,0 +1,25 @@
+<%- include('partials/head') %>
+<h1>Join Kaarigar Expo</h1>
+<% if (typeof error !== 'undefined') { %><p class="flash error" role="alert"><%= error %></p><% } %>
+<form method="post" action="/register" enctype="multipart/form-data" class="form">
+  <label>I am a
+    <select name="role" id="role" required>
+      <option value="visitor" <%= form.role!=='kaarigar'?'selected':'' %>>Visitor</option>
+      <option value="kaarigar" <%= form.role==='kaarigar'?'selected':'' %>>Kaarigar (artisan)</option>
+    </select></label>
+  <label>Name <input name="name" required value="<%= form.name||'' %>"></label>
+  <label>Email <input type="email" name="email" required value="<%= form.email||'' %>"></label>
+  <label>Password (min 6) <input type="password" name="password" minlength="6" required></label>
+  <fieldset id="kfields" <%= form.role==='kaarigar'?'':'hidden' %>>
+    <legend>Artisan details</legend>
+    <label>Craft type <input name="craft_type" placeholder="e.g. Block printing, Pottery" value="<%= form.craft_type||'' %>"></label>
+    <label>Short description <textarea name="description" maxlength="500" rows="3"><%= form.description||'' %></textarea></label>
+    <label>Photo of your work (optional, max 2MB) <input type="file" name="photo" accept="image/png,image/jpeg,image/webp"></label>
+  </fieldset>
+  <button class="btn">Create account</button>
+</form>
+<script>
+const r=document.getElementById('role'),k=document.getElementById('kfields');
+r.addEventListener('change',()=>{k.hidden=r.value!=='kaarigar'});
+</script>
+<%- include('partials/foot') %>

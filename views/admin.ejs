@@ -1,0 +1,28 @@
+<%- include('partials/head') %>
+<h1>Admin dashboard</h1><p class="meta">Event company · create exhibitions, review artisans, see visitors.</p>
+<h2>Kaarigar applications awaiting approval (<%= pending.length %>)</h2>
+<div class="table-wrap"><table><thead><tr><th>Kaarigar</th><th>Craft</th><th>About</th><th>Applied to</th><th>Action</th></tr></thead><tbody>
+<% pending.forEach(a => { %><tr><td><%= a.name %><br><small><%= a.email %></small></td><td><%= a.craft_type %></td><td><%= a.description %></td>
+<td><a href="/admin/events/<%= a.event_id %>"><%= a.event_name %></a></td>
+<td class="actions">
+<form method="post" action="/admin/applications/<%= a.id %>/approve"><input type="hidden" name="back" value="dash"><button class="btn small">Approve</button></form>
+<form method="post" action="/admin/applications/<%= a.id %>/reject"><input type="hidden" name="back" value="dash"><button class="btn small danger">Reject</button></form>
+</td></tr><% }) %>
+<% if (!pending.length) { %><tr><td colspan="5">Nothing waiting for review.</td></tr><% } %></tbody></table></div>
+<h2>Create a mela (exhibition)</h2>
+<form method="post" action="/admin/events" class="form">
+  <label>Name <input name="name" required></label>
+  <label>Date <input type="date" name="date" required></label>
+  <label>Location <input name="location" required></label>
+  <label>Description <textarea name="description" rows="3" maxlength="1000"></textarea></label>
+  <button class="btn">Create event</button>
+</form>
+<h2>Events (click one to review artisans and see visitors)</h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Date</th><th>Location</th><th>Pending</th><th>Approved</th><th>Visitors</th></tr></thead><tbody>
+<% events.forEach(e => { %><tr><td><a href="/admin/events/<%= e.id %>"><%= e.name %></a></td><td><%= e.date %></td><td><%= e.location %></td><td><%= e.pending %></td><td><%= e.approved %></td><td><%= e.visitors %></td></tr><% }) %>
+<% if (!events.length) { %><tr><td colspan="6">No events yet.</td></tr><% } %></tbody></table></div>
+<h2>All registered kaarigars (<%= kaarigars.length %>)</h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Craft</th><th>About</th></tr></thead><tbody>
+<% kaarigars.forEach(k => { %><tr><td><%= k.name %></td><td><%= k.email %></td><td><%= k.craft_type %></td><td><%= k.description %></td></tr><% }) %>
+<% if (!kaarigars.length) { %><tr><td colspan="4">None yet.</td></tr><% } %></tbody></table></div>
+<%- include('partials/foot') %>

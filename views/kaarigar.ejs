@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<h1>My dashboard</h1>
+<section class="card k">
+  <% if (profile.photo) { %><img src="/uploads/<%= profile.photo %>" alt="Your work" width="320" height="200"><% } %>
+  <h2><%= user.name %></h2><p class="badge"><%= profile.craft_type %></p><p><%= profile.description %></p>
+</section>
+<h2>My applications</h2>
+<% if (!applications.length) { %><p>You haven’t applied to any mela yet.</p><% } else { %>
+<div class="table-wrap"><table><thead><tr><th>Mela</th><th>Date</th><th>Location</th><th>Status</th></tr></thead><tbody>
+<% applications.forEach(a => { %><tr><td><a href="/events/<%= a.event_id %>"><%= a.name %></a></td><td><%= a.date %></td><td><%= a.location %></td>
+<td><span class="badge s-<%= a.status %>"><%= a.status %></span></td></tr><% }) %></tbody></table></div><% } %>
+<h2>Open for application</h2>
+<% if (!open.length) { %><p>No other upcoming melas right now.</p><% } %>
+<div class="grid"><% open.forEach(e => { %><article class="card"><h3><a href="/events/<%= e.id %>"><%= e.name %></a></h3>
+<p class="meta"><%= e.date %> · <%= e.location %></p>
+<form method="post" action="/events/<%= e.id %>/apply"><button class="btn small">Apply</button></form></article><% }) %></div>
+<%- include('partials/foot') %>

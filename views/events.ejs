@@ -1,0 +1,5 @@
+<%- include('partials/head') %>
+<h1>Upcoming melas (exhibitions)</h1>
+<% if (!events.length) { %><p>No upcoming melas yet.</p><% } %>
+<div class="grid"><% events.forEach(e => { %><%- include('partials/card', {e}) %><% }) %></div>
+<%- include('partials/foot') %>

@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<p><a href="/admin">← Admin</a></p>
+<h1><%= ev.name %></h1><p class="meta"><%= ev.date %> · <%= ev.location %></p>
+<h2>Kaarigar applications (<%= applications.length %>)</h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Craft</th><th>About</th><th>Status</th><th>Action</th></tr></thead><tbody>
+<% applications.forEach(a => { %><tr><td><%= a.name %><br><small><%= a.email %></small></td><td><%= a.craft_type %></td><td><%= a.description %></td>
+<td><span class="badge s-<%= a.status %>"><%= a.status %></span></td>
+<td class="actions">
+<% if (a.status!=='approved') { %><form method="post" action="/admin/applications/<%= a.id %>/approve"><button class="btn small">Approve</button></form><% } %>
+<% if (a.status!=='rejected') { %><form method="post" action="/admin/applications/<%= a.id %>/reject"><button class="btn small danger">Reject</button></form><% } %>
+</td></tr><% }) %>
+<% if (!applications.length) { %><tr><td colspan="5">No applications yet.</td></tr><% } %></tbody></table></div>
+<h2>Registered visitors (<%= visitors.length %>)</h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Registered</th></tr></thead><tbody>
+<% visitors.forEach(v => { %><tr><td><%= v.name %></td><td><%= v.email %></td><td><%= v.created_at %></td></tr><% }) %>
+<% if (!visitors.length) { %><tr><td colspan="3">No visitors yet.</td></tr><% } %></tbody></table></div>
+<%- include('partials/foot') %>
